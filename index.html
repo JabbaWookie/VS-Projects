@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Card Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation / Header -->
+    <header>
+        <h1>NFC Battle</h1>
+        <nav>
+            <button onclick="app.switchView('deck')">Deck</button>
+            <button onclick="app.switchView('lab')">Lab</button>
+        </nav>
+        <div id="nfc-status">NFC Status: Initializing...</div>
+    </header>
+
+    <!-- VIEW A: The Deck (Collection) -->
+    <main id="view-deck" class="view active">
+        <h2>Arena</h2>
+        <div class="arena-slots">
+            <div id="slot-p1" class="slot" onclick="app.handleSlotClick(1)">
+                <span class="label">Player 1</span>
+                <div class="content">Empty</div>
+            </div>
+            <div id="slot-p2" class="slot" onclick="app.handleSlotClick(2)">
+                <span class="label">Player 2</span>
+                <div class="content">Empty</div>
+            </div>
+            <button id="btn-fight" onclick="app.startBattle()" disabled>FIGHT!</button>
+        </div>
+        <h2>My Library</h2>
+        <div id="library-grid" class="grid">
+            <!-- Heroes will be dynamically injected here by script.js -->
+        </div>
+    </main>
+
+    <!-- VIEW B: The Lab (Editor) -->
+    <main id="view-lab" class="view">
+        <div class="lab-controls">
+            <button onclick="lab.prevHero()">&lt; Prev</button>
+            <span id="lab-counter">0 / 0</span>
+            <button onclick="lab.nextHero()">Next &gt;</button>
+        </div>
+
+        <div id="lab-editor">
+            <div class="card-preview">
+                <img id="edit-img" src="" alt="Hero Preview">
+                <div id="edit-hwid" class="hwid-badge">No Tag Linked</div>
+            </div>
+            <div class="form-group">
+                <label>Name</label> <input type="text" id="edit-name">
+                <label>Image URL</label> <input type="text" id="edit-url">
+                <div class="stats-row">
+                    <div><label>HP</label> <input type="number" id="edit-hp"></div>
+                    <div><label>Max HP</label> <input type="number" id="edit-maxhp"></div>
+                </div>
+                <div class="stats-row">
+                    <div><label>ATK</label> <input type="number" id="edit-atk"></div>
+                    <div><label>DEF</label> <input type="number" id="edit-def"></div>
+                </div>
+                <label>Move Names (Attack, Defend, Heal)</label>
+                <input type="text" id="edit-move1" placeholder="Attack Name">
+                <input type="text" id="edit-move2" placeholder="Defend Name">
+                <input type="text" id="edit-move3" placeholder="Heal Name">
+            </div>
+        </div>
+
+        <div class="lab-actions">
+            <button class="btn-nfc" onclick="lab.linkNfc()">Scan to Link Tag</button>
+            <button onclick="lab.saveChanges()">Save Changes</button>
+            <hr>
+            <button onclick="lab.createHero()">New Hero</button>
+            <button onclick="lab.cloneHero()">Clone</button>
+            <button onclick="lab.deleteHero()" class="btn-danger">Delete</button>
+            <hr>
+            <button onclick="lab.exportData()">Export JSON</button>
+            <button onclick="document.getElementById('file-import').click()">Import JSON</button>
+            <input type="file" id="file-import" style="display:none" onchange="lab.importData(this)">
+        </div>
+    </main>
+
+    <!-- VIEW C: The Arena (Battle Overlay) -->
+    <section id="view-arena" class="view">
+        <div class="battle-header">
+            <div id="battle-log">Battle Start!</div>
+            <button onclick="battle.endBattle()">Exit Battle</button>
+        </div>
+        
+        <div class="battle-field">
+            <!-- Player 1 -->
+            <div id="battle-p1" class="combatant">
+                <h3 class="name">Hero 1</h3>
+                <div class="hp-bar-container"><div class="hp-fill" style="width: 100%"></div></div>
+                <img src="" class="battle-img">
+                <div class="status-effects"></div>
+            </div>
+
+            <!-- Player 2 -->
+            <div id="battle-p2" class="combatant">
+                <h3 class="name">Hero 2</h3>
+                <div class="hp-bar-container"><div class="hp-fill" style="width: 100%"></div></div>
+                <img src="" class="battle-img">
+                <div class="status-effects"></div>
+            </div>
+        </div>
+
+        <div id="battle-controls" class="battle-controls">
+            <!-- Move buttons will be dynamically generated here -->
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
